@@ -1,0 +1,46 @@
+import type { EngineInterface, ThemeSetArgs } from 'claude-code'
+
+import { GOTHAM } from './themes/gotham'
+import { SHIRE } from './themes/shire'
+import type { Scenery, SceneryName } from './themes/types'
+
+export const SCENERIES: Record<SceneryName, Scenery> = { gotham: GOTHAM, shire: SHIRE }
+
+const DEFAULT_SCENERY: SceneryName = 'shire'
+const STORE_KEY = 'scenery'
+
+export const isSceneryName = (value: unknown): value is SceneryName => value === 'gotham' || value === 'shire'
+
+export async function readSceneryName($: EngineInterface): Promise<SceneryName> {
+  const storedName = await $.store.get(STORE_KEY)
+
+  return isSceneryName(storedName) ? storedName : DEFAULT_SCENERY
+}
+
+// Older app builds refuse a whole theme that names `sound` or `style`.
+const supportedVariants = ({ sound, style, ...base }: ThemeSetArgs): ThemeSetArgs[] => [
+  { ...base, sound, style },
+  { ...base, style },
+  base,
+]
+
+export async function showScenery($: EngineInterface, name: SceneryName): Promise<void> {
+  let refusal: unknown
+
+  for (const variant of supportedVariants(SCENERIES[name].look)) {
+    try {
+      await $.theme.set(variant)
+      return
+    } catch (error) {
+      refusal = error
+      $.ui.log(String(error))
+    }
+  }
+
+  throw refusal
+}
+
+export async function switchScenery($: EngineInterface, name: SceneryName): Promise<void> {
+  await showScenery($, name)
+  await $.store.set(STORE_KEY, name)
+}

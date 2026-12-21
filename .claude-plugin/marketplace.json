@@ -1,0 +1,6 @@
+{
+  "name": "claude-scenic-themes",
+  "description": "Animated Claude themes with ambient sound",
+  "owner": { "name": "erm19" },
+  "plugins": [{ "name": "scenic-themes", "source": "./" }]
+}
