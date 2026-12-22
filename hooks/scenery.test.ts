@@ -33,6 +33,31 @@ test('/scenery switches, remembers and rejects unknown names', async ($, on) => 
   expect(refused.text).toMatch(/No theme called "mordor"/)
 })
 
+test('music and ambient sounds switch off separately and stay off', async ($, on) => {
+  const { music, sounds } = SCENERIES.shire
+  const layerCounts: number[] = []
+  mock.store(on)
+  on('command.register', () => ({ value: { command: 'scenery' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('theme.set', (_, { sound }) => {
+    layerCounts.push(sound?.ambience?.layers.length ?? 0)
+
+    return { value: { isDrawn: true, requestId: 'backdrop' } }
+  })
+
+  const run = (command: string, args: string) =>
+    $.command.run({ command, args, origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 80 } })
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await run('scenery-music', 'off')
+  await run('scenery-sounds', '')
+  await run('scenery', 'shire')
+  await run('scenery-music', 'on')
+  const refused = await run('scenery-music', 'louder')
+
+  expect(layerCounts).toEqual([music.length + sounds.length, sounds.length, 0, 0, music.length])
+  expect(refused.text).toMatch(/scenery-music on/)
+})
+
 test('every scene draws on desktop and mobile', async $ => {
   for (const surface of ['desktop', 'mobile'] as const) {
     for (const scene of Object.keys(SCENERIES)) {

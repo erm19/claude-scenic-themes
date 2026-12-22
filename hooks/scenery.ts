@@ -1,5 +1,6 @@
-import type { EngineInterface, ThemeSetArgs } from 'claude-code'
+import type { EngineInterface, ThemeSetArgs, ThemeSound } from 'claude-code'
 
+import { readSound } from './sound'
 import { GOTHAM } from './themes/gotham'
 import { SHIRE } from './themes/shire'
 import type { Scenery, SceneryName } from './themes/types'
@@ -24,16 +25,17 @@ export async function readSceneryName($: EngineInterface): Promise<SceneryName> 
 }
 
 // Older app builds refuse a whole theme that names `sound` or `style`.
-const supportedVariants = ({ sound, style, ...base }: ThemeSetArgs): ThemeSetArgs[] => [
-  { ...base, sound, style },
+const supportedVariants = ({ style, ...base }: Scenery['look'], sound: ThemeSound): ThemeSetArgs[] => [
+  { ...base, ...(sound.ambience && { sound }), style },
   { ...base, style },
   base,
 ]
 
 export async function showScenery($: EngineInterface, name: SceneryName): Promise<void> {
+  const sound = await readSound($, SCENERIES[name])
   let refusal: unknown
 
-  for (const variant of supportedVariants(SCENERIES[name].look)) {
+  for (const variant of supportedVariants(SCENERIES[name].look, sound)) {
     try {
       await $.theme.set(variant)
       return

@@ -1,6 +1,4 @@
-import type { ThemeSound } from 'claude-code'
-
-type AmbienceLayers = NonNullable<ThemeSound['ambience']>['layers']
+import type { AmbienceLayers } from './types'
 
 export const SHIRE_MUSIC: AmbienceLayers = [
   { wave: 'triangle', notes: ['G2', 'D3'], drone: true, gain: 0.05, filter: { type: 'lowpass', hz: 420 }, tremolo: { hz: 0.08, depth: 0.5 } },

@@ -1,9 +1,7 @@
-import type { ThemeSound } from 'claude-code'
-
 import { makeColors } from '../make-colors.js'
 import { GOTHAM_SCENE } from '../scenes/gotham'
 import { GOTHAM_MUSIC } from './music'
-import type { Scenery } from './types'
+import type { AmbienceLayers, Scenery } from './types'
 
 const { theme, problems } = makeColors({
   label: 'Gotham Nights',
@@ -24,56 +22,52 @@ const { theme, problems } = makeColors({
   },
 })
 
-const PASSING_BATS: ThemeSound = {
-  ambience: {
-    reverb: 0.3,
-    layers: [
-      ...GOTHAM_MUSIC,
-      {
-        wave: 'pink',
-        scatter: 0.035,
-        gain: 0.5,
-        pan: -0.6,
-        attack: 0.5,
-        release: 1.8,
-        filter: { type: 'bandpass', hz: 420, to: 900 },
-        tremolo: { hz: 11, depth: 1 },
-      },
-      {
-        wave: 'pink',
-        scatter: 0.03,
-        gain: 0.38,
-        pan: 0.6,
-        attack: 0.35,
-        release: 1.4,
-        filter: { type: 'bandpass', hz: 800, to: 380 },
-        tremolo: { hz: 13, depth: 1 },
-      },
-      {
-        wave: 'sine',
-        notes: [6200, 6900, 6500],
-        step: 0.07,
-        glide: -5,
-        scatter: 0.025,
-        gain: 0.05,
-        pan: 0.3,
-        attack: 0.004,
-        release: 0.05,
-      },
-    ],
+const PASSING_BATS: AmbienceLayers = [
+  {
+    wave: 'pink',
+    scatter: 0.035,
+    gain: 0.5,
+    pan: -0.6,
+    attack: 0.5,
+    release: 1.8,
+    filter: { type: 'bandpass', hz: 420, to: 900 },
+    tremolo: { hz: 11, depth: 1 },
   },
-}
+  {
+    wave: 'pink',
+    scatter: 0.03,
+    gain: 0.38,
+    pan: 0.6,
+    attack: 0.35,
+    release: 1.4,
+    filter: { type: 'bandpass', hz: 800, to: 380 },
+    tremolo: { hz: 13, depth: 1 },
+  },
+  {
+    wave: 'sine',
+    notes: [6200, 6900, 6500],
+    step: 0.07,
+    glide: -5,
+    scatter: 0.025,
+    gain: 0.05,
+    pan: 0.3,
+    attack: 0.004,
+    release: 0.05,
+  },
+]
 
 export const GOTHAM: Scenery = {
   title: 'Gotham Nights',
   alt: 'An Art Deco city at night under a crimson sky',
   svg: GOTHAM_SCENE,
   colorProblems: problems,
+  music: GOTHAM_MUSIC,
+  sounds: PASSING_BATS,
+  reverb: 0.3,
   look: {
     colors: theme,
     overrideColorScheme: 'dark',
     backdrop: { scene: 'gotham', glass: { blur: 1, tint: '#1a080a', opacity: 0.4 } },
-    sound: PASSING_BATS,
     style: {
       Heading: { color: '#f7c65a', fontWeight: 'semibold', letterSpacing: 1 },
       UserMessage: {

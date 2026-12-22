@@ -1,9 +1,9 @@
-import type { ThemeColors, ThemeSound } from 'claude-code'
+import type { ThemeColors } from 'claude-code'
 
 import { makeColors } from '../make-colors.js'
 import { SHIRE_SCENE } from '../scenes/shire'
 import { SHIRE_MUSIC } from './music'
-import type { Scenery } from './types'
+import type { AmbienceLayers, Scenery } from './types'
 
 const { theme, problems } = makeColors({
   label: 'The Shire',
@@ -44,58 +44,54 @@ const colors: ThemeColors = {
   },
 }
 
-const BIRDSONG: ThemeSound = {
-  ambience: {
-    reverb: 0.25,
-    layers: [
-      ...SHIRE_MUSIC,
-      { wave: 'pink', drone: true, gain: 0.07, filter: { type: 'lowpass', hz: 350, to: 800 } },
-      {
-        wave: 'sine',
-        notes: [2350, 2800, 2500, 3150, 2700],
-        step: 0.16,
-        glide: 3,
-        scatter: 0.12,
-        gain: 0.22,
-        pan: -0.5,
-        attack: 0.02,
-        release: 0.14,
-      },
-      {
-        wave: 'sine',
-        notes: [4100, 4100, 4500, 4100],
-        step: 0.1,
-        glide: -4,
-        scatter: 0.1,
-        gain: 0.12,
-        pan: 0.6,
-        attack: 0.01,
-        release: 0.08,
-      },
-      {
-        wave: 'sine',
-        notes: [3300, 3600, 3900],
-        scatter: 0.08,
-        gain: 0.12,
-        pan: 0.2,
-        attack: 0.08,
-        release: 0.7,
-        tremolo: { hz: 17, depth: 0.9 },
-      },
-      { wave: 'sine', notes: ['E5', 'C5'], step: 0.42, scatter: 0.03, gain: 0.1, pan: -0.8, attack: 0.03, release: 0.32 },
-    ],
+const BIRDSONG: AmbienceLayers = [
+  { wave: 'pink', drone: true, gain: 0.07, filter: { type: 'lowpass', hz: 350, to: 800 } },
+  {
+    wave: 'sine',
+    notes: [2350, 2800, 2500, 3150, 2700],
+    step: 0.16,
+    glide: 3,
+    scatter: 0.12,
+    gain: 0.22,
+    pan: -0.5,
+    attack: 0.02,
+    release: 0.14,
   },
-}
+  {
+    wave: 'sine',
+    notes: [4100, 4100, 4500, 4100],
+    step: 0.1,
+    glide: -4,
+    scatter: 0.1,
+    gain: 0.12,
+    pan: 0.6,
+    attack: 0.01,
+    release: 0.08,
+  },
+  {
+    wave: 'sine',
+    notes: [3300, 3600, 3900],
+    scatter: 0.08,
+    gain: 0.12,
+    pan: 0.2,
+    attack: 0.08,
+    release: 0.7,
+    tremolo: { hz: 17, depth: 0.9 },
+  },
+  { wave: 'sine', notes: ['E5', 'C5'], step: 0.42, scatter: 0.03, gain: 0.1, pan: -0.8, attack: 0.03, release: 0.32 },
+]
 
 export const SHIRE: Scenery = {
   title: 'The Shire',
   alt: 'Pixel art of a hillside home with a round door, a great tree and a stream',
   svg: SHIRE_SCENE,
   colorProblems: problems,
+  music: SHIRE_MUSIC,
+  sounds: BIRDSONG,
+  reverb: 0.25,
   look: {
     colors,
     backdrop: { scene: 'shire', glass: { blur: 1, opacity: 0.62 } },
-    sound: BIRDSONG,
     style: {
       Heading: { fontFamily: ['serif'], fontWeight: 'semibold' },
       UserMessage: { color: 'text-user-message', backgroundColor: 'bg-user-message', radius: 18, paddingX: 16, paddingY: 10 },

@@ -68,12 +68,16 @@ Then start a new session. The theme appears once you send your first message.
 | `/scenery shire` | Shows The Shire |
 | `/scenery gotham` | Shows Gotham Nights |
 | `/scenery wizard` | Shows Wizard's Corridor |
+| `/scenery-music` | Turns the music on or off |
+| `/scenery-sounds` | Turns the ambient sounds on or off |
 
-Your choice is remembered on that machine. The Shire is the default.
+Add `on` or `off` to the last two to say exactly which, such as `/scenery-music off`.
+
+Your choices are remembered on that machine. The Shire is the default.
 
 ## Good to know
 
-- **Sound is off until you ask for it.** Press the speaker in the session's title bar. Only the desktop app plays sound. The music is original and made by the app from a list of notes, so it wanders and never loops.
+- **Sound is off until you ask for it.** Press the speaker in the session's title bar. It controls all sound; the two commands above choose what you hear. Only the desktop app plays sound. The music is original and made by the app from a list of notes, so it wanders and never loops.
 - **Reduced motion is respected.** On the desktop app, the scenes hold still if you've asked for less motion.
 - **Terminal and editors:** they don't draw backdrops, so you won't see the themes there.
 
