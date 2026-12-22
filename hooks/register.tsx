@@ -1,13 +1,13 @@
 import type { Register } from 'claude-code'
 
-import { isSceneryName, readSceneryName, SCENERIES, showScenery, switchScenery } from './scenery'
+import { isSceneryName, nextSceneryName, readSceneryName, SCENERIES, showScenery, switchScenery } from './scenery'
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'scenery',
-      description: 'Switch between the Shire and Gotham Nights themes',
-      argumentHint: '[shire|gotham]',
+      description: "Switch theme: the Shire, Gotham Nights or the Wizard's Corridor",
+      argumentHint: '[shire|gotham|wizard]',
       immediate: true,
     })
     await showScenery($, await readSceneryName($))
@@ -19,11 +19,10 @@ export const register: Register = on => {
     const requestedName = args.trim().toLowerCase()
 
     if (requestedName !== '' && !isSceneryName(requestedName)) {
-      return { text: `No theme called "${requestedName}". Try /scenery shire or /scenery gotham.` }
+      return { text: `No theme called "${requestedName}". Try /scenery shire, /scenery gotham or /scenery wizard.` }
     }
 
-    const otherName = (await readSceneryName($)) === 'shire' ? 'gotham' : 'shire'
-    const chosenName = requestedName === '' ? otherName : requestedName
+    const chosenName = requestedName === '' ? nextSceneryName(await readSceneryName($)) : requestedName
     await switchScenery($, chosenName)
 
     return { text: `Theme: ${SCENERIES[chosenName].title}` }

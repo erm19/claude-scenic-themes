@@ -3,13 +3,19 @@ import type { EngineInterface, ThemeSetArgs } from 'claude-code'
 import { GOTHAM } from './themes/gotham'
 import { SHIRE } from './themes/shire'
 import type { Scenery, SceneryName } from './themes/types'
+import { WIZARD } from './themes/wizard'
 
-export const SCENERIES: Record<SceneryName, Scenery> = { gotham: GOTHAM, shire: SHIRE }
+export const SCENERIES: Record<SceneryName, Scenery> = { shire: SHIRE, gotham: GOTHAM, wizard: WIZARD }
+
+const ROTATION: readonly SceneryName[] = ['shire', 'gotham', 'wizard']
 
 const DEFAULT_SCENERY: SceneryName = 'shire'
 const STORE_KEY = 'scenery'
 
-export const isSceneryName = (value: unknown): value is SceneryName => value === 'gotham' || value === 'shire'
+export const isSceneryName = (value: unknown): value is SceneryName => ROTATION.some(name => name === value)
+
+export const nextSceneryName = (name: SceneryName): SceneryName =>
+  ROTATION[(ROTATION.indexOf(name) + 1) % ROTATION.length] ?? DEFAULT_SCENERY
 
 export async function readSceneryName($: EngineInterface): Promise<SceneryName> {
   const storedName = await $.store.get(STORE_KEY)

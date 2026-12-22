@@ -1,6 +1,6 @@
 import type { ThemeSetArgs } from 'claude-code'
 
-export type SceneryName = 'gotham' | 'shire'
+export type SceneryName = 'shire' | 'gotham' | 'wizard'
 
 export type Scenery = {
   title: string

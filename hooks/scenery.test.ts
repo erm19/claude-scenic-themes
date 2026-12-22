@@ -25,16 +25,17 @@ test('/scenery switches, remembers and rejects unknown names', async ($, on) => 
   await start()
   await runScenery('')
   await start()
-  await runScenery('shire')
+  await runScenery('')
+  await runScenery('')
   const refused = await runScenery('mordor')
 
-  expect(scenes).toEqual(['shire', 'gotham', 'gotham', 'shire'])
+  expect(scenes).toEqual(['shire', 'gotham', 'gotham', 'wizard', 'shire'])
   expect(refused.text).toMatch(/No theme called "mordor"/)
 })
 
-test('both scenes draw on desktop and mobile', async $ => {
+test('every scene draws on desktop and mobile', async $ => {
   for (const surface of ['desktop', 'mobile'] as const) {
-    for (const scene of ['gotham', 'shire']) {
+    for (const scene of Object.keys(SCENERIES)) {
       const ui = await $.ui.mount({
         plugin: 'scenic-themes',
         component: 'Backdrop',

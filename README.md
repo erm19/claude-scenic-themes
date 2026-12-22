@@ -2,13 +2,14 @@
 
 <p align="center">
   <b>Living backdrops for the Claude desktop and mobile apps.</b><br>
-  A hillside home that follows day and night. A crimson city that never sleeps.<br>
+  A hillside home that follows day and night. A crimson city that never sleeps. A corridor full of quiet magic.<br>
   Hand-tuned colors, gentle motion and quiet ambient sound.
 </p>
 
 <p align="center">
   <a href="#the-shire">The Shire</a> ·
   <a href="#gotham-nights">Gotham Nights</a> ·
+  <a href="#wizards-corridor">Wizard's Corridor</a> ·
   <a href="#install">Install</a> ·
   <a href="#remix-the-art">Remix the art</a>
 </p>
@@ -29,15 +30,21 @@ Switch the app to dark mode and the sun sets. The stars come out, the windows an
 
 Searchlights sweep a deep red sky while airships drift between Art Deco towers lit in amber, teal and violet. Down on the street, the Ferris wheel is still turning.
 
+## Wizard's Corridor
+
+<img src="docs/wizard.svg" width="100%" alt="Wizard's Corridor: torches, floating candles and plum banners in a stone hall, with a spellbook, a cauldron and a black cat">
+
+Torchlight flickers on old stone and snow lies on the peaks outside. Candles float under the vault, a spellbook hovers over the plum carpet, and something violet is bubbling in the cauldron. The cat is not impressed.
+
 ## At a glance
 
-| | The Shire | Gotham Nights |
-| --- | --- | --- |
-| **Style** | Dithered pixel art | Art Deco silhouettes |
-| **Mode** | Follows light and dark | Always dark |
-| **Colors** | Cream, moss and leaf green | Crimson, gold and warm white |
-| **Motion** | Clouds, chimney smoke, fireflies | Searchlights, airships, bats, Ferris wheel |
-| **Sound** | Birdsong and a faint breeze | Bats fluttering past now and then |
+| | The Shire | Gotham Nights | Wizard's Corridor |
+| --- | --- | --- | --- |
+| **Style** | Dithered pixel art | Art Deco silhouettes | Dithered pixel art |
+| **Mode** | Follows light and dark | Always dark | Always dark |
+| **Colors** | Cream, moss and leaf green | Crimson, gold and warm white | Plum, copper and candlelight |
+| **Motion** | Clouds, chimney smoke, fireflies | Searchlights, airships, bats, Ferris wheel | Torches, candles, spellbook, sparks |
+| **Sound** | Birdsong and a faint breeze | Bats fluttering past now and then | Crackling torches, bubbles and rare chimes |
 
 ## Install
 
@@ -57,9 +64,10 @@ Then start a new session. The theme appears once you send your first message.
 
 | Command | What it does |
 | --- | --- |
-| `/scenery` | Flips to the other theme |
+| `/scenery` | Moves to the next theme |
 | `/scenery shire` | Shows The Shire |
 | `/scenery gotham` | Shows Gotham Nights |
+| `/scenery wizard` | Shows Wizard's Corridor |
 
 Your choice is remembered on that machine. The Shire is the default.
 
