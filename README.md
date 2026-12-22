@@ -21,8 +21,6 @@ From a shell:
 claude plugin install scenic-themes --marketplace erm19/claude-scenic-themes
 ```
 
-The repository is private, so the computer you install from needs GitHub access to it.
-
 ## Switch themes
 
 - `/scenery` switches to the other theme
