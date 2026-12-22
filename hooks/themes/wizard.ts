@@ -2,6 +2,7 @@ import type { ThemeSound } from 'claude-code'
 
 import { makeColors } from '../make-colors.js'
 import { WIZARD_SCENE } from '../scenes/wizard'
+import { WIZARD_MUSIC } from './music'
 import type { Scenery } from './types'
 
 const { theme, problems } = makeColors({
@@ -27,6 +28,7 @@ const TORCHES_AND_CHIMES: ThemeSound = {
   ambience: {
     reverb: 0.45,
     layers: [
+      ...WIZARD_MUSIC,
       { wave: 'crackle', drone: true, gain: 0.12, filter: { type: 'lowpass', hz: 2400 } },
       { wave: 'brown', drone: true, gain: 0.1, filter: { type: 'lowpass', hz: 180, to: 380 } },
       {

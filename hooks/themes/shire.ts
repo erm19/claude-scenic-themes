@@ -2,6 +2,7 @@ import type { ThemeColors, ThemeSound } from 'claude-code'
 
 import { makeColors } from '../make-colors.js'
 import { SHIRE_SCENE } from '../scenes/shire'
+import { SHIRE_MUSIC } from './music'
 import type { Scenery } from './types'
 
 const { theme, problems } = makeColors({
@@ -47,6 +48,7 @@ const BIRDSONG: ThemeSound = {
   ambience: {
     reverb: 0.25,
     layers: [
+      ...SHIRE_MUSIC,
       { wave: 'pink', drone: true, gain: 0.07, filter: { type: 'lowpass', hz: 350, to: 800 } },
       {
         wave: 'sine',

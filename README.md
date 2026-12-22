@@ -44,7 +44,7 @@ Torchlight flickers on old stone and snow lies on the peaks outside. Candles flo
 | **Mode** | Follows light and dark | Always dark | Always dark |
 | **Colors** | Cream, moss and leaf green | Crimson, gold and warm white | Plum, copper and candlelight |
 | **Motion** | Clouds, chimney smoke, fireflies | Searchlights, airships, bats, Ferris wheel | Torches, candles, spellbook, sparks |
-| **Sound** | Birdsong and a faint breeze | Bats fluttering past now and then | Crackling torches, bubbles and rare chimes |
+| **Sound** | Birdsong, a faint breeze and soft plucked notes | Bats fluttering past and low, moody pads | Crackling torches, bubbles and a slow music box |
 
 ## Install
 
@@ -73,7 +73,7 @@ Your choice is remembered on that machine. The Shire is the default.
 
 ## Good to know
 
-- **Sound is off until you ask for it.** Press the speaker in the session's title bar. Only the desktop app plays sound.
+- **Sound is off until you ask for it.** Press the speaker in the session's title bar. Only the desktop app plays sound. The music is original and made by the app from a list of notes, so it wanders and never loops.
 - **Reduced motion is respected.** On the desktop app, the scenes hold still if you've asked for less motion.
 - **Terminal and editors:** they don't draw backdrops, so you won't see the themes there.
 

@@ -2,6 +2,7 @@ import type { ThemeSound } from 'claude-code'
 
 import { makeColors } from '../make-colors.js'
 import { GOTHAM_SCENE } from '../scenes/gotham'
+import { GOTHAM_MUSIC } from './music'
 import type { Scenery } from './types'
 
 const { theme, problems } = makeColors({
@@ -27,6 +28,7 @@ const PASSING_BATS: ThemeSound = {
   ambience: {
     reverb: 0.3,
     layers: [
+      ...GOTHAM_MUSIC,
       {
         wave: 'pink',
         scatter: 0.035,
